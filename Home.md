@@ -17,10 +17,11 @@
 
 ## 迭代 3 · 挑战需求 B
 
-- [用户故事与验收标准](https://github.com/H1050582184zrg/Software-Engineering-Experimental-Group/blob/main/docs/用户故事-挑战需求B.md)
-- [接口契约](https://github.com/H1050582184zrg/Software-Engineering-Experimental-Group/blob/main/docs/接口契约-挑战需求B.md)
-- [订单状态流转图](https://github.com/H1050582184zrg/Software-Engineering-Experimental-Group/blob/main/docs/订单状态流转图.md)
-- [状态流转与口径裁定](https://github.com/H1050582184zrg/Software-Engineering-Experimental-Group/blob/main/docs/状态流转与口径裁定-挑战需求B.md)
+- [[用户故事与验收标准（迭代 3 · 挑战需求 B）]]
+- [[挑战需求 B · 接口契约（订单域 收藏 购物车 结算）]]
+- [[订单状态流转图]]
+- [[订单状态流转 · 口径裁定（迭代 3 · 挑战需求 B）]]
+
 
 ## 需求与设计
 
