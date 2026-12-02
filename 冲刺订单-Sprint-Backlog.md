@@ -202,6 +202,7 @@
 | 2026-12-02 (迭代终点) | 0 | 0 | 目标归零，Docker 镜像打包完成 |
 
 **燃尽图实时截图：**
+<img width="800" alt="第6组-迭代4挑战需求C" src="https://github.com/user-attachments/assets/06c49b8f-551a-4257-a3ae-41e0aaeb1d8f" />
 
 
 ### 四、站会记录
