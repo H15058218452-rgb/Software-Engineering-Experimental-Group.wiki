@@ -81,8 +81,7 @@
 | 2026-11-05 (迭代终点) | 0 | 0 | 目标归零，验收通过 |
 
 **燃尽图实时截图：**
-<img width="1550" height="775" alt="第6组-迭代2挑战需求A" src="https://github.com/user-attachments/assets/e0951d0d-4a5a-450c-8804-73b5f881a135" />
-
+<img width="800" alt="第6组-迭代2挑战需求A" src="https://github.com/user-attachments/assets/e0951d0d-4a5a-450c-8804-73b5f881a135" />
 
 ### 四、站会记录
 | 日期 | 参会人 | 各人进展与阻塞 | 影像 |
@@ -143,7 +142,7 @@
 | 2026-11-18 (迭代终点) | 0 | 0 | 目标归零，验收通过 |
 
 **燃尽图实时截图：**
-<img width="1550" height="775" alt="第6组-迭代3挑战需求B" src="https://github.com/user-attachments/assets/df97903e-3409-4c8f-b745-36b5e5950130" />
+<img width="800" alt="第6组-迭代3挑战需求B" src="https://github.com/user-attachments/assets/df97903e-3409-4c8f-b745-36b5e5950130" />
 
 
 ### 四、站会记录
