@@ -1,6 +1,6 @@
 # 接口约定 · 发现文档 / Feed / Checkout（迭代5 · Agent+）
 
-> 对应任务：发现文档与鉴权配置、Feed 接口与变体拆分、Checkout 数据集清单接口、Checkout 幂等与库存扣减（禅道编号待创建后回填）
+> 对应需求：`#14332` 智能体能力发现文档、`#14333` 外部接口 Key 鉴权与版本校验、`#14334` 商品变体拆 SKU 与存量迁移、`#14335` 智能体商品 Feed 接口、`#14336` 结算会话创建与更新、`#14337` 结算会话检索与取消、`#14338` 金额汇总与提示信息组装、`#14339` 写接口幂等与响应回放、`#14340` 下单库存 CAS 扣减与建单
 > 公共约定（鉴权/幂等/金额/错误）见《接入协议约定-ACP.md》，本文不重复。
 
 ---
@@ -152,9 +152,10 @@
 
 1. 幂等 key 抢占/回放（见总纲 §3）。
 2. 逐行 `CAS 扣库存`：`UPDATE sku SET stock=stock-? WHERE sku_no=? AND stock>=?`，任一行影响 0 行 → 整体回滚，409 `STOCK_NOT_ENOUGH`，`param=$.line_items[i].quantity`（`i` 从 0 计）。
-3. 生成订单：状态 `10 PENDING`，`order_item` 写 `sku_no`、`unit_price`（分转元落库）、`line_total`。
+3. 生成订单：状态 `15 WAIT_PAY`（与站内下单一致，`PaymentService` 只认 15），`pay_deadline = now + 24h`，`order_item` 写 `sku_no`、`unit_price`（分转元落库）、`line_total`。
 4. 会话置 `completed`，写 `order_id` 关联。
-5. 写幂等快照并提交。
+5. 下单出车（口径 R-12）：按本次订单的 SKU 删除该买家 Web `cart` 行与 `acp_cart_item` 行，未下单的行保留。
+6. 写幂等快照并提交。
 
 失败补偿：库存扣成功但建单失败 → 事务回滚，不需要额外补偿；不允许「先建单后扣库存」。
 
@@ -187,4 +188,6 @@
 | C-06 | 把某 SKU 库存改 0 后 complete | 409 `STOCK_NOT_ENOUGH`，无订单生成，库存无变化 |
 | C-07 | 对已完成会话再 cancel | 405 |
 | C-08 | `line_items[].id` 传不存在的 SKU | 404 `PRODUCT_NOT_FOUND` |
-| C-09 | complete 后查数据库 | `order.status=10`，`order_item.sku_no` 非空，库存减少数量正确 |
+| C-09 | complete 后查数据库 | `order.status=15` 且 `pay_deadline` 非空，`order_item.sku_no` 非空，库存减少数量正确 |
+| C-10 | 多规格商品传 `P-{productId}` 调 create/complete | 404 `PRODUCT_NOT_FOUND`（兜底合成仅允许无变体 SKU 行的单规格商品） |
+| C-11 | 买家先 Web 加购再走 ACP complete | 下单的 SKU 从 `cart` 与 `acp_cart_item` 移除，未下单行保留 |
